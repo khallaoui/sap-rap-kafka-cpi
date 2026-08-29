@@ -1,0 +1,11 @@
+@EndUserText.label: 'Service Definition pour la gestion des commandes'
+define service ZSD_ORDERS {
+  expose ZC_ORDERS       as OrderK;
+  expose ZC_ITEMS_mkh    as Item;
+  expose ZCE_MOCK_HELP   as MockHelp;
+  expose ZCE_VH_ORDTYPE  as VH_OrderType;
+  expose ZCE_VH_SALESORG as VH_SalesOrg;
+  expose ZCE_VH_SUPPLIER as VH_Supplier;
+  expose ZCE_VH_CLIENT as VH_Client;
+  expose ZCE_VH_MATERIAL as VH_Material;
+}

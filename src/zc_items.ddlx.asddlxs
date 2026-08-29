@@ -1,0 +1,36 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: { 
+  typeName: 'Line Item',
+  typeNamePlural: 'Line Items',
+  title: { type: #STANDARD, value: 'material_name' }, 
+  description: { type: #STANDARD, value: 'material' }  
+}
+annotate view ZC_ITEMS_mkh with
+{
+  @UI.facet: [ { label: 'Line Item Details', id: 'ItemDetails', purpose: #STANDARD, position: 10, type: #IDENTIFICATION_REFERENCE } ]
+
+  @UI.lineItem: [ { position: 10 } ]
+  @UI.identification: [ { position: 10 } ]
+  @EndUserText.label: 'Material'
+  material;
+
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.identification: [ { position: 20 } ]
+  @EndUserText.label: 'Material Description'
+  material_name;
+
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.identification: [ { position: 30 } ]
+  @EndUserText.label: 'Quantity'
+  quantity;
+
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  @EndUserText.label: 'Plant Code'
+  plant;
+
+  @UI.lineItem: [ { position: 50 } ]
+  @UI.identification: [ { position: 50 } ]
+  @EndUserText.label: 'Unit Price'
+  unit_price;
+}

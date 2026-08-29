@@ -1,0 +1,46 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: { 
+  typeName: 'Order',
+  typeNamePlural: 'Orders',
+  title: { type: #STANDARD, value: 'order_id' },      
+  description: { type: #STANDARD, value: 'client_name' }  
+}annotate view ZC_ORDERS with
+{
+  @UI.facet: [ 
+    { label: 'General Order Header', 
+    id: 'HeaderFacet', 
+//    purpose: #STANDARD,
+     position: 10,
+     type: #IDENTIFICATION_REFERENCE
+      },
+    { label: 'Line Items Configuration', id: 'ItemFacet', purpose: #STANDARD, position: 20, type: #LINEITEM_REFERENCE, targetElement: '_Items' } 
+  ]
+
+  @UI.lineItem: [ { position: 10 } ]
+  order_id;
+
+  @UI.lineItem: [ { position: 20 } ]
+//  @UI.identification: [ { position: 20 } ]
+  @EndUserText.label: 'Client Name'
+  client_name;
+
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.identification: [ { position: 30 } ]
+  @EndUserText.label: 'Order Type'
+  sales_order_type;
+
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  @EndUserText.label: 'Sales Org'
+  sales_org;
+
+  @UI.lineItem: [ { position: 50 } ]
+  @UI.identification: [ { position: 50 } ]
+  @EndUserText.label: 'Supplier ID'
+  supplier;
+
+  @UI.lineItem: [ { position: 60 } ]
+  @UI.identification: [ { position: 60 } ]
+  @EndUserText.label: 'Total Calculated Amount'
+  amount;
+}

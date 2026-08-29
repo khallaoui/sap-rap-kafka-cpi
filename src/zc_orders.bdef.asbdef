@@ -1,0 +1,33 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_ORDERS alias Order
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Items { create; with draft; }
+}
+
+define behavior for ZC_ITEMS_mkh alias Item
+{
+  use update;
+  use delete;
+
+  field ( readonly ) material_name, plant, unit_code, unit_price;
+
+  side effects {
+    field material affects messages, $self, entity _Order;
+    field quantity affects entity _Order;
+  }
+
+  use association _Order { with draft; }
+}
